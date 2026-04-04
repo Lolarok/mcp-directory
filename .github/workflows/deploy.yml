@@ -1,4 +1,4 @@
-name: Deploy MCP Directory
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   deploy:
