@@ -5,26 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>🔧 MCP Server Directory</title>
 <style>
-:root{--bg:#0a0a12;--surface:#12121e;--surface2:#1a1a2e;--border:#2a2a40;--accent:#9945ff;--glow:rgba(153,69,255,.15);--cyan:#14f195;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--text:#e8e8f0;--dim:#6a6a8a}
+:root{--bg:#0a0a12;--surface:#12121e;--surface2:#1a1a2e;--border:#2a2a40;--accent:#9945ff;--glow:rgba(153,69,255,.15);--cyan:#14f195;--green:#22c55e;--yellow:#eab308;--text:#e8e8f0;--dim:#6a6a8a}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 .header{padding:24px 30px;background:var(--surface);border-bottom:1px solid var(--border);text-align:center}
-.header h1{font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header h1{font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .header .sub{font-size:13px;color:var(--dim);margin-top:4px}
 .container{max-width:1200px;margin:0 auto;padding:20px}
-/* Stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
 .stat .v{font-size:24px;font-weight:700;color:var(--accent)}
-.stat .l{font-size:11px;color:var(--dim);text-transform:uppercase;margin-top:2px}
-/* Filter */
-.filter-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
-.filter-bar input{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 14px;color:var(--text);font-size:14px;flex:1;min-width:200px}
-.filter-bar input:focus{outline:none;border-color:var(--accent)}
-.filter-btn{padding:5px 12px;border-radius:16px;font-size:12px;background:var(--surface2);color:var(--dim);border:1px solid var(--border);cursor:pointer;transition:.2s}
-.filter-btn:hover{border-color:var(--accent);color:var(--text)}
-.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-/* Grid */
+.stat .l{font-size:11px;color:var(--dim);text-transform:uppercase}
+.search-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.search-bar input{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 14px;color:var(--text);flex:1;min-width:200px;font-size:14px}
+.search-bar input:focus{outline:none;border-color:var(--accent)}
+.btn{padding:5px 12px;border-radius:16px;font-size:12px;background:var(--surface2);color:var(--dim);border:1px solid var(--border);cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--accent);color:var(--text)}
+.btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;transition:.2s}
 .card:hover{border-color:var(--accent);background:var(--glow)}
@@ -36,11 +33,11 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var
 .tag-verified{background:rgba(34,197,94,.15);color:var(--green)}
 .tag-official{background:rgba(153,69,255,.15);color:var(--accent)}
 .tag-community{background:rgba(106,106,138,.2);color:var(--dim)}
-.tag-transport{background:rgba(59,130,246,.15);color:var(--blue)}
+.tag-transport{background:rgba(59,130,246,.15);color:#3b82f6}
 .tag-compat{background:rgba(20,241,149,.12);color:var(--cyan)}
 .stars{font-size:11px;color:var(--yellow)}
-.card a{color:var(--accent);text-decoration:none;font-size:12px}
-.card a:hover{text-decoration:underline}
+a.gh-link{color:var(--accent);text-decoration:none;font-size:12px}
+a.gh-link:hover{text-decoration:underline}
 footer{text-align:center;padding:20px;color:var(--dim);font-size:11px;border-top:1px solid var(--border);margin-top:20px}
 footer a{color:var(--accent);text-decoration:none}
 @media(max-width:400px){.grid{grid-template-columns:1fr}}
@@ -53,59 +50,52 @@ footer a{color:var(--accent);text-decoration:none}
 </div>
 <div class="container">
   <div class="stats" id="stats"></div>
-  <div class="filter-bar">
+  <div class="search-bar">
     <input type="text" id="search" placeholder="🔍 Search servers..." oninput="render()">
   </div>
-  <div class="filter-bar" id="catFilters"></div>
+  <div class="search-bar" id="catFilters"></div>
   <div class="grid" id="grid"></div>
 </div>
-<footer>Curated from GitHub & community sources · <a href="https://github.com/Lolarok/mcp-directory">Contribute on GitHub</a></footer>
+<footer>Curated from GitHub & community · <a href="https://github.com/Lolarok/mcp-directory">Contribute</a></footer>
 <script src="data.js"></script>
 <script>
 let activeCat = 'all';
 function fmtStars(n){if(!n)return '—';if(n>=1000)return (n/1000).toFixed(n>=10000?0:1)+'k';return n}
-function statusClass(s){return s==='verified'?'tag-verified':s==='official'?'tag-official':'tag-community'}
+function sClass(s){return s==='verified'?'tag-verified':s==='official'?'tag-official':'tag-community'}
 function render(){
   const q = document.getElementById('search').value.toLowerCase();
-  const servers = DATA.servers.filter(s => {
-    if(activeCat !== 'all' && s.category !== activeCat) return false;
+  const s = (DATA.servers||[]).filter(s => {
+    if(activeCat!=='all'&&s.category!==activeCat) return false;
     if(q && !s.name.toLowerCase().includes(q) && !s.description.toLowerCase().includes(q) && !s.provider.toLowerCase().includes(q)) return false;
     return true;
   });
-
-  // Stats
-  const cats = [...new Set(DATA.servers.map(s=>s.category))];
+  const cats = [...new Set((DATA.servers||[]).map(s=>s.category))];
   document.getElementById('stats').innerHTML = `
-    <div class="stat"><div class="v">${DATA.servers.length}</div><div class="l">Total Servers</div></div>
+    <div class="stat"><div class="v">${(DATA.servers||[]).length}</div><div class="l">Total Servers</div></div>
     <div class="stat"><div class="v">${cats.length}</div><div class="l">Categories</div></div>
-    <div class="stat"><div class="v">${DATA.servers.filter(s=>s.status==='official').length}</div><div class="l">Official</div></div>
-    <div class="stat"><div class="v">${DATA.servers.filter(s=>s.status==='verified').length}</div><div class="l">Verified</div></div>
-    <div class="stat"><div class="v">${DATA.servers.reduce((a,s)=>a+(s.stars||0),0)>=1000?((DATA.servers.reduce((a,s)=>a+(s.stars||0),0)/1000).toFixed(0)+'k'):DATA.servers.reduce((a,s)=>a+(s.stars||0),0)}</div><div class="l">Total Stars</div></div>
+    <div class="stat"><div class="v">${(DATA.servers||[]).filter(s=>s.status==='official').length}</div><div class="l">Official</div></div>
+    <div class="stat"><div class="v">${(DATA.servers||[]).filter(s=>s.status==='verified').length}</div><div class="l">Verified</div></div>
   `;
-
-  // Category filters
   document.getElementById('catFilters').innerHTML =
-    `<div class="filter-btn ${activeCat==='all'?'active':''}" onclick="activeCat='all';render()">All</div>` +
-    cats.map(c=>`<div class="filter-btn ${activeCat===c?'active':''}" onclick="activeCat='${c}';render()">${c}</div>`).join('');
-
-  // Grid
-  document.getElementById('grid').innerHTML = servers.length === 0
+    '<div class="btn '+(activeCat==='all'?'active':'')+'" onclick="activeCat=\'all\';render()">All</div>' +
+    cats.map(c=>'<div class="btn '+(activeCat===c?'active':'')+'" onclick="activeCat=\''+c+'\';render()">'+c+'</div>').join('');
+  document.getElementById('grid').innerHTML = s.length === 0
     ? '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--dim)">No servers found</div>'
-    : servers.map(s => `
+    : s.map(x=>`
     <div class="card">
       <div class="card-top">
-        <div class="card-name">${s.name}</div>
-        <span class="tag ${statusClass(s.status)}">${s.status}</span>
+        <div class="card-name">${x.name}</div>
+        <span class="tag ${sClass(x.status)}">${x.status}</span>
       </div>
-      <div class="card-desc">${s.description}</div>
+      <div class="card-desc">${x.description}</div>
       <div class="card-meta">
-        <span class="tag tag-transport">${s.transport}</span>
-        ${(s.compatibility||[]).map(c=>`<span class="tag tag-compat">${c}</span>`).join('')}
-        <span class="stars">⭐ ${fmtStars(s.stars)}</span>
+        <span class="tag tag-transport">${x.transport}</span>
+        ${(x.compatibility||[]).map(c=>'<span class="tag tag-compat">'+c+'</span>').join('')}
+        <span class="stars">⭐ ${fmtStars(x.stars)}</span>
       </div>
       <div style="margin-top:8px;display:flex;gap:12px">
-        <a href="${s.github}" target="_blank">GitHub →</a>
-        <span style="color:var(--dim);font-size:11px">${s.provider}</span>
+        <a class="gh-link" href="${x.github}" target="_blank">GitHub →</a>
+        <span style="color:var(--dim);font-size:11px">${x.provider}</span>
       </div>
     </div>
   `).join('');
