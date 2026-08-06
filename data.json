@@ -16,6 +16,7 @@
   ],
   "servers": [
     {"name": "github-mcp", "description": "GitHub API — issues, PRs, repos, actions", "provider": "GitHub", "category": "Developer Tools", "github": "https://github.com/github/github-mcp-server", "stars": 15000, "status": "verified", "transport": "http + stdio", "compatibility": ["Claude", "Cursor", "OpenClaw"]},
+    {"name": "runapi", "description": "Model discovery, pricing lookup, media task creation, and balance checks", "provider": "RunAPI", "category": "AI/ML", "github": "https://github.com/runapi-ai/mcp", "stars": 52, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
     {"name": "filesystem", "description": "Read/write local files with sandboxing", "provider": "Model Context Protocol", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "official", "transport": "stdio", "compatibility": ["Claude", "Cursor", "OpenClaw"]},
     {"name": "postgres", "description": "Query PostgreSQL databases via SQL", "provider": "Model Context Protocol", "github": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres", "stars": 8000, "status": "official", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
     {"name": "slack", "description": "Read/post messages, channels in Slack", "provider": "Model Context Protocol", "github": "https://github.com/modelcontextprotocol/servers/tree/main/src/slack", "stars": 8000, "status": "official", "transport": "stdio", "compatibility": ["Claude"]},
