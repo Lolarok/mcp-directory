@@ -1,7 +1,7 @@
 {
   "project": "MCP Directory",
   "version": "1.0.0",
-  "last_updated": "2026-04-04",
+  "last_updated": "2026-08-16",
   "categories": [
     "Developer Tools",
     "Database",
@@ -39,6 +39,7 @@
     {"name": "docker", "description": "Docker container management", "provider": "Community", "github": "https://github.com/ckreiling/mcp-server-docker", "stars": 900, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
     {"name": "jira", "description": "Atlassian Jira integration", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
     {"name": "confluence", "description": "Atlassian Confluence wiki", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
-    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]}
+    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
+    {"name": "agent-qa", "description": "Author, validate, run, and triage Agent QA natural-language web and mobile tests through a local MCP server", "provider": "Vostride", "category": "Developer Tools", "github": "https://github.com/vostride/agent-qa", "stars": 845, "status": "official", "transport": "stdio", "compatibility": ["Claude", "Cursor"]}
   ]
 }
