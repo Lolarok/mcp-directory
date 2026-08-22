@@ -39,6 +39,7 @@
     {"name": "docker", "description": "Docker container management", "provider": "Community", "github": "https://github.com/ckreiling/mcp-server-docker", "stars": 900, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
     {"name": "jira", "description": "Atlassian Jira integration", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
     {"name": "confluence", "description": "Atlassian Confluence wiki", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
-    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]}
+    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
+    {"name": "pocket-drives", "description": "Search peer-to-peer luxury, exotic, and EV rentals from independent hosts. Remote Streamable HTTP at https://pocketdrives.ai/mcp, no auth.", "provider": "PocketList Inc", "category": "Web", "github": "https://github.com/RevList/pocket-drives-mcp", "stars": 0, "status": "community", "transport": "http", "compatibility": ["Claude", "Cursor"]}
   ]
 }
