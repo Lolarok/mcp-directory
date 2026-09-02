@@ -39,6 +39,7 @@
     {"name": "docker", "description": "Docker container management", "provider": "Community", "github": "https://github.com/ckreiling/mcp-server-docker", "stars": 900, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
     {"name": "jira", "description": "Atlassian Jira integration", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
     {"name": "confluence", "description": "Atlassian Confluence wiki", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
-    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]}
+    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
+    {"name": "bulkpublish", "description": "Batch social media planning, review, scheduling, and publishing", "provider": "BulkPublish", "github": "https://github.com/azeemkafridi/bulkpublish-api", "stars": 1, "status": "community", "transport": "http", "compatibility": ["Claude", "Codex", "Copilot", "OpenClaw"]}
   ]
 }
