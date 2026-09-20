@@ -28,6 +28,7 @@ Catalog of Model Context Protocol (MCP) servers — searchable, filterable, and 
 
 ## Adding Servers
 
+| [Statsnet](https://github.com/usenetstate/statsnet-mcp) | Background check any company in the world: registration, executives, courts and finances. Remote: `https://statsnet.co/mcp` |
 Found an MCP server not listed here? Open an issue or PR with:
 - `name`, `description`, `github` URL
 - `provider`, `category`, `status`, `transport`
