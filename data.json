@@ -39,6 +39,7 @@
     {"name": "docker", "description": "Docker container management", "provider": "Community", "github": "https://github.com/ckreiling/mcp-server-docker", "stars": 900, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
     {"name": "jira", "description": "Atlassian Jira integration", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
     {"name": "confluence", "description": "Atlassian Confluence wiki", "provider": "Community", "github": "https://github.com/modelcontextprotocol/servers", "stars": 8000, "status": "community", "transport": "http", "compatibility": ["Claude"]},
-    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]}
+    {"name": "redis", "description": "Redis cache and data store access", "provider": "Community", "github": "https://github.com/ppl-ai/modelcontextprotocol", "stars": 400, "status": "community", "transport": "stdio", "compatibility": ["Claude", "Cursor"]},
+    {"name": "martllm", "description": "Image, video, music and speech generation across many providers behind one API, with a price quote per call", "provider": "MartLLM", "category": "AI/ML", "github": "https://github.com/AL-Global-Org/martllm", "stars": 1, "status": "community", "transport": "http + stdio", "compatibility": ["Claude", "Cursor"]}
   ]
 }
